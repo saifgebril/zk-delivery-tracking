@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<h2>Appendix A: Remix VM Evidence</h2>
+<p>All screenshots from Remix 2.6.19, Remix VM (Osaka), compiling the single submitted file <code>contract.sol</code> with solc 0.8.20, optimizer 200 runs. Account 1 = seller (deployer), Account 2 = buyer, Account 3 = stranger. The full-size files are in the <code>screenshots</code> folder; zoom in on this page to read the terminal.</p>
+<table class="grid">
+<tr>
+<td><img src="figures/appendix/01_compile.png" class="thumb"><p class="caption">01 Compile: contract.sol compiled; Groth16Verifier and ProductTracking listed.</p></td>
+<td><img src="figures/appendix/02_deploy.png" class="thumb"><p class="caption">02 Deploy: verifier, then ProductTracking(verifier address); two successful constructor transactions.</p></td>
+</tr>
+<tr>
+<td><img src="figures/appendix/03_valid_lifecycle.png" class="thumb"><p class="caption">03 Test A (valid): buyer confirms product 1 with a valid proof; products(1).status = 2 (Delivered).</p></td>
+<td><img src="figures/appendix/04_invalid_unauthorized.png" class="thumb"><p class="caption">04 Test B (failure): stranger (Account 3) calls createProduct: reverted "Not authorized".</p></td>
+</tr>
+<tr>
+<td><img src="figures/appendix/05_invalid_proof.png" class="thumb"><p class="caption">05 Test C (ZK failure): product 1's proof submitted for product 2: reverted "Invalid proof".</p></td>
+<td><img src="figures/appendix/06_edge_seller_confirms.png" class="thumb"><p class="caption">06 Test D (edge): seller submits the buyer's valid proof: reverted "Not the buyer".</p></td>
+</tr>
+<tr>
+<td><img src="figures/appendix/07_edge_replay.png" class="thumb"><p class="caption">07 Test E (edge): shipProduct(1) after delivery: reverted "Product already delivered".</p></td>
+<td><img src="figures/appendix/08_bonus_confirm_before_ship.png" class="thumb"><p class="caption">08 Test F (edge): buyer confirms before the product is shipped: reverted "Invalid state transition".</p></td>
+</tr>
+</table>
+</body>
+</html>
