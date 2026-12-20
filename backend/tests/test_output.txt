@@ -1,0 +1,24 @@
+Compiled 1 Solidity file successfully (evm target: paris).
+
+
+  ProductTracking (ZK delivery)
+    ✔ 1 create product (valid)
+      confirmDelivery gasUsed: 253531
+    ✔ 2 full lifecycle (valid): create, ship, buyer confirms with valid proof (382ms)
+    ✔ 3 unauthorized create and ship by stranger
+    ✔ 4 invalid createProduct inputs
+    ✔ 5 nonexistent product (46ms)
+    ✔ 6 ship twice
+    ✔ 7 confirm before shipping (with a valid proof) (135ms)
+ERROR:  4 Error in template DeliveryProof_70 line: 17
+
+    ✔ 8 wrong secret (186ms)
+    ✔ 9 seller and stranger cannot confirm (front-running copy of buyer's proof) (166ms)
+    ✔ 10 recipient binding at verifier level (141ms)
+    ✔ 11 cross-product reuse of a proof (138ms)
+    ✔ 12 replay after delivery (128ms)
+    ✔ 13 events on ship and confirm (133ms)
+
+
+  13 passing (3s)
+
