@@ -1,0 +1,12 @@
+[32mtemplate instances[0m: 71
+non-linear constraints: 218
+linear constraints: 199
+public inputs: 3
+private inputs: 1
+public outputs: 0
+wires: 421
+labels: 587
+[32mWritten successfully:[0m circuits/build\delivery.r1cs
+[32mWritten successfully:[0m circuits/build\delivery.sym
+[32mWritten successfully:[0m circuits/build\delivery_js\delivery.wasm
+[32mEverything went okay[0m
