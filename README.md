@@ -72,7 +72,7 @@ docs/                everything you read
 
 ## Run it
 
-Requirements: Node.js 18+.
+Requirements: Node.js 22+.
 
 ```bash
 cd backend
