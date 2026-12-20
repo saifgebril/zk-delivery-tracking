@@ -1,0 +1,80 @@
+:root {
+  --bg: #0f1420;
+  --card: #1a2133;
+  --border: #2a3450;
+  --text: #e6eaf4;
+  --muted: #8b95b0;
+  --accent: #6c8cff;
+  --created: #8b95b0;
+  --shipped: #f5b94c;
+  --delivered: #3ecf8e;
+  --danger: #ff6b6b;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+  padding: 16px 24px; border-bottom: 1px solid var(--border);
+}
+h1 { margin: 0; font-size: 1.3rem; }
+h2 { margin: 0 0 12px; font-size: 1.1rem; }
+h3 { margin: 16px 0 8px; font-size: 1rem; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px; display: grid; gap: 24px; }
+.header-right, .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.between { justify-content: space-between; }
+.layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+@media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+.stack { display: grid; gap: 12px; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+  color: inherit; text-align: left;
+}
+.notice, .landing { text-align: center; padding: 40px 16px; }
+.landing .row { justify-content: center; }
+.muted { color: var(--muted); }
+.error { color: var(--danger); margin: 8px 0 0; }
+.blocked { background: #3a1414; border: 1px solid var(--danger); color: #ff9a9a; padding: 10px; border-radius: 8px; margin: 8px 0 0; }
+.warning { background: #3a2a10; border: 1px solid var(--shipped); color: #ffd68a; padding: 10px; border-radius: 8px; }
+button, .button {
+  background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 10px 16px;
+  font: inherit; cursor: pointer;
+}
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.secondary, .button.secondary { background: transparent; border: 1px solid var(--border); color: var(--text); }
+button.small { padding: 4px 10px; font-size: 0.85rem; }
+input, textarea, select {
+  background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px; font: inherit; width: 100%;
+}
+select { width: auto; padding: 6px; }
+textarea { font-family: monospace; font-size: 0.85rem; margin-bottom: 8px; }
+code { font-family: monospace; font-size: 0.85rem; word-break: break-all; }
+.badge { padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; border: 1px solid var(--border); }
+.badge.dev { border-color: var(--shipped); color: var(--shipped); }
+.badge.role.seller { color: var(--accent); border-color: var(--accent); }
+.badge.role.buyer { color: var(--delivered); border-color: var(--delivered); }
+.status-created { color: var(--created); }
+.status-shipped { color: var(--shipped); border-color: var(--shipped); }
+.status-delivered { color: var(--delivered); border-color: var(--delivered); }
+.list-head { display: flex; justify-content: space-between; align-items: center; }
+.list-head h2 { margin: 0 0 12px; }
+.check { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.check input { width: auto; }
+.product { width: 100%; cursor: pointer; }
+.product.selected { border-color: var(--accent); }
+.progress { display: flex; gap: 6px; margin-top: 12px; }
+.step { flex: 1; font-size: 0.75rem; color: var(--muted); }
+.step .bar { height: 5px; border-radius: 3px; background: var(--border); margin-bottom: 4px; }
+.step.done .bar { background: var(--delivered); }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 12px; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+.timeline { padding-left: 20px; margin: 0; display: grid; gap: 6px; }
+a { color: var(--accent); }
+.code-panel { margin-top: 16px; display: grid; gap: 8px; justify-items: start; }
+.confirm { display: grid; gap: 8px; margin-top: 12px; border-top: 1px solid var(--border); padding-top: 8px; }
+.hidden { display: none; }
+.how p { color: var(--muted); margin: 6px 0; line-height: 1.5; }
